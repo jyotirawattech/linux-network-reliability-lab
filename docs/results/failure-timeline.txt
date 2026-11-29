@@ -1,0 +1,9 @@
+Synthetic sample timeline (ms)
+at_ms | source | event
+100 | model | outage 1 starts
+150 | monitor | HEALTHY -> DEGRADED
+300 | model | outage 1 availability label returns
+350 | monitor | DEGRADED -> HEALTHY
+
+Outage attribution
+outage 1 | detection detected (50 ms) | recovery recovered (50 ms)

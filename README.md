@@ -58,6 +58,14 @@ prints a JSON experiment result and writes `docs/results/latest.json`. The
 temporary service and gateway stop when the experiment exits. This is a terminal
 experiment; it does not leave a dashboard or public endpoint running.
 
+## Replay a failure timeline
+
+Run `PYTHONPATH=src python3 -m reliability_lab.timeline` to show the modeled
+availability boundaries and monitor state changes together. The
+[failure timeline walkthrough](docs/experiments/failure-timeline.md) also shows
+what the monitor reports when it misses an outage or the trace ends before
+availability returns.
+
 ## What the lab demonstrates
 
 | Scenario | Mechanism | Acceptance check |
