@@ -137,6 +137,14 @@ results, not wall-clock measurements or production recommendations.
 
 [Inspect the inputs, worked JSON and trade-offs](docs/experiments/detection-policy-tradeoffs.md).
 
+## Check whether a short outage falls between probes
+
+Run `PYTHONPATH=src python3 -m reliability_lab.phase_coverage`. On the same
+synthetic 70 ms outage, two-failure detection at a 50 ms interval succeeds
+for 20 of 50 phases, even though the phase-zero example detects it. A
+25 ms interval covers all 25 modeled phases and doubles the scheduled probe
+rate. [Experiment and assumptions](docs/experiments/probe-phase-coverage.md)
+
 ## Compare acknowledgement policies
 
 Run `make compare-delivery` to replay one synthetic message through an early
