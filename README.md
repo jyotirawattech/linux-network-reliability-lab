@@ -145,6 +145,14 @@ for 20 of 50 phases, even though the phase-zero example detects it. A
 25 ms interval covers all 25 modeled phases and doubles the scheduled probe
 rate. [Experiment and assumptions](docs/experiments/probe-phase-coverage.md)
 
+## Compare serial probe schedules
+
+Run `PYTHONPATH=src python3 -m reliability_lab.poll_schedule` to compare fixed
+delay with polling anchored to the original tick grid. For the same six
+synthetic probe durations, the anchored schedule skips two ticks and places
+the last start at 350 ms versus 400 ms with fixed delay.
+[Model and assumptions](docs/experiments/probe-scheduling.md)
+
 ## Compare acknowledgement policies
 
 Run `make compare-delivery` to replay one synthetic message through an early
