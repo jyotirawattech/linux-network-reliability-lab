@@ -145,6 +145,13 @@ for 20 of 50 phases, even though the phase-zero example detects it. A
 25 ms interval covers all 25 modeled phases and doubles the scheduled probe
 rate. [Experiment and assumptions](docs/experiments/probe-phase-coverage.md)
 
+## Timestamp probe outcomes
+
+The monitor records live transitions after the deciding probe returns. In the
+[same-input replay](docs/experiments/probe-completion-timing.md), recording
+the start understated the outcome time by 170 ms for degradation and 30 ms
+for recovery. The replay uses a synthetic clock.
+
 ## Compare serial probe schedules
 
 Run `PYTHONPATH=src python3 -m reliability_lab.poll_schedule` to compare fixed

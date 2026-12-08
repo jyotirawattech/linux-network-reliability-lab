@@ -1,0 +1,18 @@
+{
+  "clock": "synthetic_monotonic",
+  "transitions": [
+    {
+      "state": "DEGRADED",
+      "probe_start_baseline_ms": 50,
+      "outcome_timestamp_ms": 220,
+      "baseline_undercount_ms": 170
+    },
+    {
+      "state": "HEALTHY",
+      "probe_start_baseline_ms": 280,
+      "outcome_timestamp_ms": 310,
+      "baseline_undercount_ms": 30
+    }
+  ],
+  "paired_benchmark": "not_run"
+}

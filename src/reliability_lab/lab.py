@@ -231,19 +231,23 @@ class ReliabilityMonitor:
         self.transitions: list[Transition] = []
 
     def sample_once(self, *, now: float | None = None) -> Transition | None:
-        sampled_at = time.monotonic() if now is None else now
+        """Probe once and timestamp any transition when the outcome is known.
+
+        A caller supplying ``now`` provides the observation time for replay.
+        """
         ok = self._probe(self.health_url, self.config.timeout_ms / 1000)
+        observed_at = time.monotonic() if now is None else now
         if ok:
             self.consecutive_successes += 1
             self.consecutive_failures = 0
             if self.state != "HEALTHY" and self.consecutive_successes >= self.config.successes_to_recover:
-                return self._transition("HEALTHY", sampled_at, "success threshold reached")
+                return self._transition("HEALTHY", observed_at, "success threshold reached")
             return None
 
         self.consecutive_failures += 1
         self.consecutive_successes = 0
         if self.state != "DEGRADED" and self.consecutive_failures >= self.config.failures_to_degrade:
-            return self._transition("DEGRADED", sampled_at, "failure threshold reached")
+            return self._transition("DEGRADED", observed_at, "failure threshold reached")
         return None
 
     def wait_for(self, expected_state: str, timeout_seconds: float = 2.0) -> Transition:
