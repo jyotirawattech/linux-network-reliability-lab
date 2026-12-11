@@ -1,0 +1,58 @@
+{
+  "clock": "synthetic_monotonic",
+  "execution": "actual imported ReliabilityMonitor.wait_for; source selected by PYTHONPATH",
+  "cases": [
+    {
+      "case": "late_healthy_probe",
+      "wait_budget_ms": 125,
+      "configured_probe_timeout_ms": 250,
+      "configured_poll_interval_ms": 200,
+      "injected_probe_duration_ms": 187.5,
+      "injected_probe_result": true,
+      "forwarded_probe_timeouts_ms": [
+        125.0
+      ],
+      "slept_ms": [],
+      "elapsed_fake_ms": 187.5,
+      "wait_outcome": "timed_out",
+      "reported_transition": null,
+      "monitor_state": "HEALTHY",
+      "monitor_transitions": [
+        {
+          "previous": "UNKNOWN",
+          "current": "HEALTHY",
+          "observed_at_ms": 187.5,
+          "reason": "success threshold reached"
+        }
+      ]
+    },
+    {
+      "case": "no_success_before_poll",
+      "wait_budget_ms": 125,
+      "configured_probe_timeout_ms": 250,
+      "configured_poll_interval_ms": 200,
+      "injected_probe_duration_ms": 62.5,
+      "injected_probe_result": false,
+      "forwarded_probe_timeouts_ms": [
+        125.0
+      ],
+      "slept_ms": [
+        62.5
+      ],
+      "elapsed_fake_ms": 125.0,
+      "wait_outcome": "timed_out",
+      "reported_transition": null,
+      "monitor_state": "DEGRADED",
+      "monitor_transitions": [
+        {
+          "previous": "UNKNOWN",
+          "current": "DEGRADED",
+          "observed_at_ms": 62.5,
+          "reason": "failure threshold reached"
+        }
+      ]
+    }
+  ],
+  "paired_benchmark": "not_run",
+  "limits": "Injected synchronous probes ignore their passed timeout. A clipped probe budget does not forcibly interrupt a probe; fake elapsed time is not wall-clock performance."
+}

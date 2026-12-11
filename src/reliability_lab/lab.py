@@ -230,12 +230,18 @@ class ReliabilityMonitor:
         self.consecutive_successes = 0
         self.transitions: list[Transition] = []
 
-    def sample_once(self, *, now: float | None = None) -> Transition | None:
+    def sample_once(
+        self, *, now: float | None = None, probe_timeout_seconds: float | None = None
+    ) -> Transition | None:
         """Probe once and timestamp any transition when the outcome is known.
 
         A caller supplying ``now`` provides the observation time for replay.
+        A probe timeout limit can only shorten the configured timeout.
         """
-        ok = self._probe(self.health_url, self.config.timeout_ms / 1000)
+        timeout = self.config.timeout_ms / 1000
+        if probe_timeout_seconds is not None:
+            timeout = min(timeout, probe_timeout_seconds)
+        ok = self._probe(self.health_url, timeout)
         observed_at = time.monotonic() if now is None else now
         if ok:
             self.consecutive_successes += 1
@@ -251,14 +257,24 @@ class ReliabilityMonitor:
         return None
 
     def wait_for(self, expected_state: str, timeout_seconds: float = 2.0) -> Transition:
+        """Wait for a state using the remaining caller budget at each step.
+
+        A late probe still updates monitor state. The wait reports a timeout
+        if the result arrives after its deadline.
+        """
         deadline = time.monotonic() + timeout_seconds
-        while time.monotonic() < deadline:
-            transition = self.sample_once()
+        while (remaining := deadline - time.monotonic()) > 0:
+            transition = self.sample_once(probe_timeout_seconds=remaining)
+            remaining = deadline - time.monotonic()
+            if remaining < 0:
+                break
             if self.state == expected_state:
                 if transition is not None:
                     return transition
                 return self.transitions[-1]
-            time.sleep(self.config.poll_interval_ms / 1000)
+            if remaining == 0:
+                break
+            time.sleep(min(self.config.poll_interval_ms / 1000, remaining))
         raise TimeoutError(f"monitor did not reach {expected_state} within {timeout_seconds}s")
 
     def _transition(self, current: str, timestamp: float, reason: str) -> Transition:

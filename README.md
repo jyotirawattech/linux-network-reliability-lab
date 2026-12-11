@@ -152,6 +152,14 @@ The monitor records live transitions after the deciding probe returns. In the
 the start understated the outcome time by 170 ms for degradation and 30 ms
 for recovery. The replay uses a synthetic clock.
 
+## Replay the monitor wait budget
+
+Run `PYTHONPATH=src python3 scripts/replay_wait_budget.py` to compare the
+wait behavior on two synthetic traces. In a 125 ms wait, the new path
+requests only the remaining 62.5 ms of sleep after a slow failed probe.
+A probe can still return late, and the expired wait reports a timeout.
+[Replay, baseline and limits](docs/experiments/probe-wait-budget.md)
+
 ## Compare serial probe schedules
 
 Run `PYTHONPATH=src python3 -m reliability_lab.poll_schedule` to compare fixed
