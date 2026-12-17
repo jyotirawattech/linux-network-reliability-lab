@@ -177,6 +177,14 @@ attempts. The early-ack case can lose work when processing crashes after
 settlement. The [worked traces and assumptions](docs/experiments/delivery-acknowledgement.md)
 show exactly where those outcomes come from.
 
+## Check the expiry boundary
+
+Run `PYTHONPATH=src python3 -m reliability_lab.retention_experiment` to replay
+the same lost acknowledgement with indefinite and finite marker retention.
+In the fixture, a retry at 4 ms is suppressed by a 5 ms marker. The same
+retry at 5 ms applies the effect again.
+[Replay, results and assumptions](docs/experiments/marker-retention.md)
+
 ## Scope and next experiment
 
 The gateway's `loss` mode returns HTTP 503. It does not drop network packets or

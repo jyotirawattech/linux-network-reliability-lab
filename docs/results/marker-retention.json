@@ -1,0 +1,255 @@
+{
+  "marker_ttl_ms": 5,
+  "time_basis": "Synthetic attempt timestamps with immediate effect and marker commit",
+  "cases": [
+    {
+      "case": "retry_before_expiry",
+      "arrivals_ms": [
+        0,
+        4
+      ],
+      "faults": [
+        "ack_lost",
+        "clean"
+      ],
+      "indefinite_marker": {
+        "attempts": 2,
+        "effects": 1,
+        "duplicate_effects": 0,
+        "suppressed_effects": 1,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_suppressed",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "finite_retention": {
+        "attempts": 2,
+        "effects": 1,
+        "duplicate_effects": 0,
+        "suppressed_effects": 1,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_suppressed",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "additional_effects": 0
+    },
+    {
+      "case": "retry_at_expiry",
+      "arrivals_ms": [
+        0,
+        5
+      ],
+      "faults": [
+        "ack_lost",
+        "clean"
+      ],
+      "indefinite_marker": {
+        "attempts": 2,
+        "effects": 1,
+        "duplicate_effects": 0,
+        "suppressed_effects": 1,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_suppressed",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "finite_retention": {
+        "attempts": 2,
+        "effects": 2,
+        "duplicate_effects": 1,
+        "suppressed_effects": 0,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_applied",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "additional_effects": 1
+    },
+    {
+      "case": "retry_after_expiry",
+      "arrivals_ms": [
+        0,
+        6
+      ],
+      "faults": [
+        "ack_lost",
+        "clean"
+      ],
+      "indefinite_marker": {
+        "attempts": 2,
+        "effects": 1,
+        "duplicate_effects": 0,
+        "suppressed_effects": 1,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_suppressed",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "finite_retention": {
+        "attempts": 2,
+        "effects": 2,
+        "duplicate_effects": 1,
+        "suppressed_effects": 0,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_applied",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "additional_effects": 1
+    },
+    {
+      "case": "suppression_does_not_refresh_expiry",
+      "arrivals_ms": [
+        0,
+        4,
+        5
+      ],
+      "faults": [
+        "ack_lost",
+        "ack_lost",
+        "clean"
+      ],
+      "indefinite_marker": {
+        "attempts": 3,
+        "effects": 1,
+        "duplicate_effects": 0,
+        "suppressed_effects": 2,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_suppressed",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_suppressed",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "finite_retention": {
+        "attempts": 3,
+        "effects": 2,
+        "duplicate_effects": 1,
+        "suppressed_effects": 1,
+        "settled": true,
+        "trace": [
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_applied",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "ack_lost",
+            "events": [
+              "effect_suppressed",
+              "ack_lost"
+            ]
+          },
+          {
+            "fault": "clean",
+            "events": [
+              "effect_applied",
+              "ack_settled"
+            ]
+          }
+        ]
+      },
+      "additional_effects": 1
+    }
+  ],
+  "paired_benchmark": "not_run"
+}

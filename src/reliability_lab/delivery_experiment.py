@@ -2,6 +2,7 @@
 
 import json
 from enum import Enum
+from itertools import pairwise
 from typing import TypedDict
 
 
@@ -32,18 +33,37 @@ class Replay(TypedDict):
     trace: list[Attempt]
 
 
-def simulate(policy: Policy, faults: tuple[Fault, ...]) -> Replay:
-    """A fault applies to one attempted delivery of the same logical message."""
+def simulate(
+    policy: Policy,
+    faults: tuple[Fault, ...],
+    *,
+    arrivals_ms: tuple[int, ...] | None = None,
+    marker_ttl_ms: int | None = None,
+) -> Replay:
+    """Replay one logical message. A timed marker expires at commit time plus TTL."""
     if not isinstance(policy, Policy) or not isinstance(faults, tuple) or any(
         not isinstance(fault, Fault) for fault in faults
     ):
         raise ValueError("expected a policy and a finite tuple of modeled faults")
+    if arrivals_ms is not None or marker_ttl_ms is not None:
+        if policy is not Policy.ATOMIC_MARKER:
+            raise ValueError("only the atomic marker policy supports a TTL")
+        if type(marker_ttl_ms) is not int or marker_ttl_ms <= 0:
+            raise ValueError("expected a positive integer marker TTL")
+        if (
+            not isinstance(arrivals_ms, tuple)
+            or len(arrivals_ms) != len(faults)
+            or any(type(arrival) is not int or arrival < 0 for arrival in arrivals_ms)
+            or any(left > right for left, right in pairwise(arrivals_ms))
+        ):
+            raise ValueError("expected one nondecreasing nonnegative integer time per fault")
 
     trace: list[Attempt] = []
     effects = 0
     suppressed = 0
     settled = False
-    for fault in faults:
+    expires_at = 0
+    for index, fault in enumerate(faults):
         events: list[str] = []
         trace.append({"fault": fault.value, "events": events})
         if policy is Policy.ACK_FIRST:
@@ -57,13 +77,17 @@ def simulate(policy: Policy, faults: tuple[Fault, ...]) -> Replay:
         if fault is Fault.BEFORE_EFFECT:
             events.append("crash_before_effect")
         else:
-            # In the atomic model, a prior committed effect implies a retained marker.
-            if policy is Policy.ATOMIC_MARKER and effects:
+            if policy is Policy.ATOMIC_MARKER and effects and (
+                arrivals_ms is None or arrivals_ms[index] < expires_at
+            ):
                 suppressed += 1
                 events.append("effect_suppressed")
             else:
                 effects += 1
                 events.append("effect_applied")
+                if arrivals_ms is not None:
+                    assert marker_ttl_ms is not None
+                    expires_at = arrivals_ms[index] + marker_ttl_ms
 
             if fault is Fault.AFTER_EFFECT:
                 events.append("crash_after_effect")
