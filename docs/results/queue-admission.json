@@ -1,0 +1,161 @@
+{
+  "time_basis": "Synthetic single-worker schedule in modeled milliseconds",
+  "arrivals_ms": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "service_ms": 10,
+  "unlimited_fifo": {
+    "waiting_capacity": null,
+    "completed": 8,
+    "rejected": 0,
+    "max_start_wait_ms": 70,
+    "peak_in_system": 8,
+    "timeline": [
+      {
+        "request": 1,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 0,
+        "finish_ms": 10,
+        "wait_ms": 0
+      },
+      {
+        "request": 2,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 10,
+        "finish_ms": 20,
+        "wait_ms": 10
+      },
+      {
+        "request": 3,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 20,
+        "finish_ms": 30,
+        "wait_ms": 20
+      },
+      {
+        "request": 4,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 30,
+        "finish_ms": 40,
+        "wait_ms": 30
+      },
+      {
+        "request": 5,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 40,
+        "finish_ms": 50,
+        "wait_ms": 40
+      },
+      {
+        "request": 6,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 50,
+        "finish_ms": 60,
+        "wait_ms": 50
+      },
+      {
+        "request": 7,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 60,
+        "finish_ms": 70,
+        "wait_ms": 60
+      },
+      {
+        "request": 8,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 70,
+        "finish_ms": 80,
+        "wait_ms": 70
+      }
+    ]
+  },
+  "two_seat_fifo": {
+    "waiting_capacity": 2,
+    "completed": 3,
+    "rejected": 5,
+    "max_start_wait_ms": 20,
+    "peak_in_system": 3,
+    "timeline": [
+      {
+        "request": 1,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 0,
+        "finish_ms": 10,
+        "wait_ms": 0
+      },
+      {
+        "request": 2,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 10,
+        "finish_ms": 20,
+        "wait_ms": 10
+      },
+      {
+        "request": 3,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 20,
+        "finish_ms": 30,
+        "wait_ms": 20
+      },
+      {
+        "request": 4,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 5,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 6,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 7,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 8,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      }
+    ]
+  },
+  "paired_benchmark": "not_run"
+}

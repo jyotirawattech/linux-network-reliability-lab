@@ -185,6 +185,14 @@ In the fixture, a retry at 4 ms is suppressed by a 5 ms marker. The same
 retry at 5 ms applies the effect again.
 [Replay, results and assumptions](docs/experiments/marker-retention.md)
 
+## FIFO overload admission
+
+Run `PYTHONPATH=src python3 -m reliability_lab.queue_admission` to replay eight
+fictional requests against one worker. With two waiting places, three requests
+finish and five are rejected. The longest modeled start wait among admitted
+requests drops from 70 ms to 20 ms.
+[Replay, baseline and limits](docs/experiments/queue-admission.md)
+
 ## Scope and next experiment
 
 The gateway's `loss` mode returns HTTP 503. It does not drop network packets or
