@@ -8,14 +8,19 @@ def simulate(
     arrivals: tuple[tuple[int, int], ...],
     *,
     waiting_capacity: int | None = None,
+    completion_budget_ms: int | None = None,
 ) -> dict[str, object]:
-    """Return the complete modeled schedule for (arrival_ms, service_ms) pairs."""
+    """Model FIFO, optionally admitting only work that can finish within its budget."""
     if not isinstance(arrivals, tuple):
         raise ValueError("arrivals must be a tuple of (arrival_ms, service_ms) pairs")
     if waiting_capacity is not None and (
         type(waiting_capacity) is not int or waiting_capacity < 0
     ):
         raise ValueError("waiting capacity must be a non-negative integer or None")
+    if completion_budget_ms is not None and (
+        type(completion_budget_ms) is not int or completion_budget_ms < 0
+    ):
+        raise ValueError("completion budget must be a non-negative integer or None")
 
     pending_finishes: deque[int] = deque()
     timeline: list[dict[str, int | None]] = []
@@ -40,12 +45,20 @@ def simulate(
         if waiting_capacity is not None and len(pending_finishes) > waiting_capacity:
             rejected += 1
         else:
-            start_ms = pending_finishes[-1] if pending_finishes else arrival_ms
-            finish_ms = start_ms + service_ms
-            wait_ms = start_ms - arrival_ms
-            pending_finishes.append(finish_ms)
-            peak_in_system = max(peak_in_system, len(pending_finishes))
-            max_wait_ms = max(max_wait_ms, wait_ms)
+            proposed_start = pending_finishes[-1] if pending_finishes else arrival_ms
+            proposed_finish = proposed_start + service_ms
+            if (
+                completion_budget_ms is not None
+                and proposed_finish - arrival_ms > completion_budget_ms
+            ):
+                rejected += 1
+            else:
+                start_ms = proposed_start
+                finish_ms = proposed_finish
+                wait_ms = start_ms - arrival_ms
+                pending_finishes.append(finish_ms)
+                peak_in_system = max(peak_in_system, len(pending_finishes))
+                max_wait_ms = max(max_wait_ms, wait_ms)
         timeline.append({
             "request": request,
             "arrival_ms": arrival_ms,

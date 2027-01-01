@@ -1,0 +1,123 @@
+{
+  "time_basis": "Synthetic single-worker schedule in modeled milliseconds",
+  "completion_budget_ms": 20,
+  "capacity_only": {
+    "waiting_capacity": 2,
+    "completed": 5,
+    "rejected": 1,
+    "max_start_wait_ms": 20,
+    "peak_in_system": 3,
+    "timeline": [
+      {
+        "request": 1,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 0,
+        "finish_ms": 10,
+        "wait_ms": 0
+      },
+      {
+        "request": 2,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 10,
+        "finish_ms": 20,
+        "wait_ms": 10
+      },
+      {
+        "request": 3,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 20,
+        "finish_ms": 30,
+        "wait_ms": 20
+      },
+      {
+        "request": 4,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 5,
+        "arrival_ms": 20,
+        "service_ms": 10,
+        "start_ms": 30,
+        "finish_ms": 40,
+        "wait_ms": 10
+      },
+      {
+        "request": 6,
+        "arrival_ms": 20,
+        "service_ms": 10,
+        "start_ms": 40,
+        "finish_ms": 50,
+        "wait_ms": 20
+      }
+    ],
+    "on_time": 3,
+    "late": 2
+  },
+  "deadline_gate": {
+    "waiting_capacity": 2,
+    "completed": 4,
+    "rejected": 2,
+    "max_start_wait_ms": 10,
+    "peak_in_system": 2,
+    "timeline": [
+      {
+        "request": 1,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 0,
+        "finish_ms": 10,
+        "wait_ms": 0
+      },
+      {
+        "request": 2,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": 10,
+        "finish_ms": 20,
+        "wait_ms": 10
+      },
+      {
+        "request": 3,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 4,
+        "arrival_ms": 0,
+        "service_ms": 10,
+        "start_ms": null,
+        "finish_ms": null,
+        "wait_ms": null
+      },
+      {
+        "request": 5,
+        "arrival_ms": 20,
+        "service_ms": 10,
+        "start_ms": 20,
+        "finish_ms": 30,
+        "wait_ms": 0
+      },
+      {
+        "request": 6,
+        "arrival_ms": 20,
+        "service_ms": 10,
+        "start_ms": 30,
+        "finish_ms": 40,
+        "wait_ms": 10
+      }
+    ],
+    "on_time": 4,
+    "late": 0
+  },
+  "paired_benchmark": "not_run"
+}

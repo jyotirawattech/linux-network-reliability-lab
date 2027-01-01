@@ -193,6 +193,14 @@ finish and five are rejected. The longest modeled start wait among admitted
 requests drops from 70 ms to 20 ms.
 [Replay, baseline and limits](docs/experiments/queue-admission.md)
 
+## FIFO admission with deadlines
+
+Run `PYTHONPATH=src python3 -m reliability_lab.deadline_admission` to see what
+changes when the queue admits only jobs that can still finish within 20 modeled
+milliseconds. The six-request replay increases on-time completions from three
+to four while reducing total completions from five to four.
+[Worked example and assumptions](docs/experiments/deadline-admission.md)
+
 ## Scope and next experiment
 
 The gateway's `loss` mode returns HTTP 503. It does not drop network packets or
